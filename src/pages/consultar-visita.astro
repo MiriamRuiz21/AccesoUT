@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Banner from '../components/Banner.astro';
 import ChatWidget from '../components/ChatWidget.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -10,8 +9,6 @@ import Footer from '../components/Footer.astro';
   <Header />
 
   <main>
-    <Banner />
-
     <section class="lookup-container container reveal">
       <div class="lookup-card">
         <div class="lookup-header">
@@ -78,21 +75,23 @@ import Footer from '../components/Footer.astro';
   </main>
 
   <!-- Modal de resultados de visitas -->
-  <div class="visitas-modal-overlay" id="visitasModal">
-    <div class="visitas-modal">
-      <div class="visitas-modal-header">
-        <h3><i class="fas fa-clipboard-list"></i> Mis Visitas</h3>
-        <button class="modal-close-btn" id="cerrarVisitasModal">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="visitas-modal-body" id="visitasModalBody">
-        <!-- Contenido dinámico -->
-      </div>
-      <div class="visitas-modal-footer">
-        <button class="btn-cerrar-visitas" id="cerrarVisitasBtn">
-          <i class="fas fa-times-circle"></i> Cerrar
-        </button>
+  <div class="modal fade" id="visitasModal" tabindex="-1" aria-labelledby="visitasModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="visitasModalLabel">
+            <i class="fa-solid fa-clipboard-list me-2"></i>Mis Visitas
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="visitasModalBody">
+          <!-- Contenido dinámico -->
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary-custom" data-bs-dismiss="modal">
+            <i class="fa-solid fa-times-circle me-1"></i>Cerrar
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -348,98 +347,56 @@ import Footer from '../components/Footer.astro';
     border: 1px solid rgba(0, 166, 136, 0.2);
   }
 
-  /* ── Modal de Visitas ── */
-  .visitas-modal-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(6px);
-    z-index: 99999;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  /* ── Modal de Visitas (Bootstrap override) ── */
+  .modal-dialog {
+    max-width: 560px;
   }
 
-  .visitas-modal-overlay.activo {
-    display: flex;
-  }
-
-  .visitas-modal {
+  .modal-content {
     background: var(--color-card, #fff);
     border-radius: var(--radius-lg, 16px);
-    max-width: 560px;
-    width: 100%;
-    max-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
-    animation: modalSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    border: none;
     overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
   }
 
-  @keyframes modalSlideIn {
-    from { opacity: 0; transform: scale(0.9) translateY(30px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-  }
-
-  .visitas-modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 28px;
+  .modal-header {
     background: linear-gradient(135deg, #0F4C75, #0D1B2A);
     color: white;
+    border-bottom: none;
+    padding: 20px 28px;
   }
 
-  .visitas-modal-header h3 {
-    margin: 0;
+  .modal-header .modal-title {
+    font-family: var(--font-heading, 'Outfit', sans-serif);
     font-size: 1.15rem;
     font-weight: 700;
     color: white;
     -webkit-text-fill-color: white;
     background: none;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    margin: 0;
   }
 
-  .modal-close-btn {
-    background: rgba(255,255,255,0.15);
-    border: none;
-    color: white;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    font-size: 0.95rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.25s ease;
+  .modal-header .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
   }
 
-  .modal-close-btn:hover {
-    background: rgba(255,255,255,0.3);
-    transform: rotate(90deg);
+  .modal-header .btn-close:hover {
+    opacity: 1;
   }
 
-  .visitas-modal-body {
+  .modal-body {
     padding: 24px 28px;
-    overflow-y: auto;
-    flex: 1;
   }
 
-  .visitas-modal-footer {
-    padding: 16px 28px;
+  .modal-footer {
     border-top: 1px solid var(--color-border, #eee);
-    text-align: center;
+    justify-content: center;
+    padding: 16px 28px;
   }
 
-  .btn-cerrar-visitas {
+  .btn-primary-custom {
     padding: 10px 32px;
     border: none;
     border-radius: var(--radius-sm, 8px);
@@ -455,9 +412,10 @@ import Footer from '../components/Footer.astro';
     gap: 8px;
   }
 
-  .btn-cerrar-visitas:hover {
+  .btn-primary-custom:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(15, 76, 117, 0.35);
+    color: white;
   }
 
   /* ── Visita Card dentro del modal ── */
@@ -646,8 +604,8 @@ import Footer from '../components/Footer.astro';
     .search-row {
       flex-direction: column;
     }
-    .visitas-modal {
-      max-height: 90vh;
+    .modal-dialog {
+      margin: 1rem;
     }
     .visita-info {
       grid-template-columns: 1fr;
@@ -657,6 +615,15 @@ import Footer from '../components/Footer.astro';
       align-items: flex-start;
       gap: 8px;
     }
+  }
+</style>
+
+<style is:global>
+  .modal-backdrop {
+    z-index: 99999 !important;
+  }
+  #visitasModal.modal {
+    z-index: 100000 !important;
   }
 </style>
 
@@ -681,10 +648,9 @@ import Footer from '../components/Footer.astro';
     const sessionTimer = document.getElementById('sessionTimer')!;
     const alertBox = document.getElementById('alertBox')!;
 
-    const modal = document.getElementById('visitasModal')!;
+    const modalEl = document.getElementById('visitasModal')!;
     const modalBody = document.getElementById('visitasModalBody')!;
-    const cerrarModalBtn = document.getElementById('cerrarVisitasModal');
-    const cerrarModalFooter = document.getElementById('cerrarVisitasBtn');
+    const bsModal = new (window as any).bootstrap.Modal(modalEl);
 
     // --- Estado en memoria (no localStorage) ---
     let correoActual = '';
@@ -720,25 +686,17 @@ import Footer from '../components/Footer.astro';
     }
 
     function abrirModal() {
-      modal.classList.add('activo');
-      document.body.style.overflow = 'hidden';
+      bsModal.show();
     }
 
     function cerrarModal() {
-      modal.classList.remove('activo');
-      document.body.style.overflow = '';
+      bsModal.hide();
     }
-
-    cerrarModalBtn?.addEventListener('click', cerrarModal);
-    cerrarModalFooter?.addEventListener('click', cerrarModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) cerrarModal();
-    });
 
     function formatFecha(iso: string) {
       return new Date(iso).toLocaleDateString('es-MX', {
         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
-        timeZone: 'America/Mexico_City'
+        timeZone: 'UTC'
       });
     }
 
